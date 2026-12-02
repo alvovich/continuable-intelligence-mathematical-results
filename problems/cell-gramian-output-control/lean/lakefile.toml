@@ -1,0 +1,18 @@
+name = "QuantumOutputControl"
+defaultTargets = ["QuantumOutputControl"]
+
+[leanOptions]
+maxSynthPendingDepth = 3
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "QuantumOutputControl"

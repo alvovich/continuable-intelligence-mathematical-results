@@ -1,0 +1,29 @@
+name = "ToricMomentCertificates"
+defaultTargets = ["ToricDualSextics"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "ToricDualSextics"
+
+[[lean_lib]]
+name = "RealAlgebraicEffective"
+globs = ["RealAlgebraicEffective.AlgebraicCode", "RealAlgebraicEffective.AlgebraicCodeSyntax", "RealAlgebraicEffective.AlgebraicCoverage", "RealAlgebraicEffective.AlgebraicField", "RealAlgebraicEffective.AlgebraicWitness", "RealAlgebraicEffective.CauchyData", "RealAlgebraicEffective.CoefficientData", "RealAlgebraicEffective.CoefficientGuards", "RealAlgebraicEffective.CompiledDecision", "RealAlgebraicEffective.CompiledElimination", "RealAlgebraicEffective.CompiledEvaluation", "RealAlgebraicEffective.CompiledFormulaFold", "RealAlgebraicEffective.CompiledInput", "RealAlgebraicEffective.CompiledPolynomial", "RealAlgebraicEffective.CompiledProjection", "RealAlgebraicEffective.CompiledQueries", "RealAlgebraicEffective.CompiledSignConditions", "RealAlgebraicEffective.CompiledSyntax", "RealAlgebraicEffective.CompiledTermOperations", "RealAlgebraicEffective.ConstrainedQueryData", "RealAlgebraicEffective.DeferredFormulaData", "RealAlgebraicEffective.DeferredGuarded", "RealAlgebraicEffective.DeferredOperations", "RealAlgebraicEffective.ErasedGuarded", "RealAlgebraicEffective.Evaluation", "RealAlgebraicEffective.EvenPseudoRemainder", "RealAlgebraicEffective.ExecutableSupport", "RealAlgebraicEffective.FiniteQuantification", "RealAlgebraicEffective.GuardedData", "RealAlgebraicEffective.JumpData", "RealAlgebraicEffective.QEClauses", "RealAlgebraicEffective.QEExactData", "RealAlgebraicEffective.QELogic", "RealAlgebraicEffective.QESampling", "RealAlgebraicEffective.QESpecialization", "RealAlgebraicEffective.QuantifierData", "RealAlgebraicEffective.RationalSpecialization", "RealAlgebraicEffective.Reification", "RealAlgebraicEffective.RemainderSpecialization", "RealAlgebraicEffective.Representation", "RealAlgebraicEffective.RootDescriptor", "RealAlgebraicEffective.RootDescriptorSyntax", "RealAlgebraicEffective.RootQueryData", "RealAlgebraicEffective.SignSampling", "RealAlgebraicEffective.SourceEvaluation", "RealAlgebraicEffective.StandardRefinements", "RealAlgebraicEffective.SupportCorrespondence", "RealAlgebraicEffective.SymbolicNormalForm"]
+
+[[lean_lib]]
+name = "RealAlgebraicQE"
+globs = ["RealAlgebraicQE.Coefficients", "RealAlgebraicQE.Formula", "RealAlgebraicQE.Projection", "RealAlgebraicQE.Semialgebraic", "RealAlgebraicQE.Syntax"]
+
+[[lean_lib]]
+name = "SparseMomentExtension"
+globs = ["SparseMomentExtension.CoeffForms", "SparseMomentExtension.CompactConic", "SparseMomentExtension.GramSection", "SparseMomentExtension.ProjectivePrefix", "SparseMomentExtension.SphereDual"]

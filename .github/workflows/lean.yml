@@ -1,0 +1,125 @@
+name: Lean checked
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Discover proof projects
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.projects.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Group packages with identical pinned dependencies
+        id: projects
+        shell: python
+        run: |
+          from collections import defaultdict
+          from pathlib import Path
+          import json
+          import os
+
+          by_pins = defaultdict(list)
+          for problem in sorted(Path("problems").iterdir()):
+              if not problem.is_dir():
+                  continue
+              project = problem / "lean"
+              if not any((project / name).is_file() for name in ("lakefile.lean", "lakefile.toml")):
+                  raise ValueError(f"Missing Lake configuration in {project}")
+              toolchain = (project / "lean-toolchain").read_text().strip()
+              manifest = json.loads((project / "lake-manifest.json").read_text())
+              # An input tag and a commit can resolve to the same locked revision.
+              dependencies = [
+                  {k: v for k, v in dep.items() if k != "inputRev"}
+                  for dep in manifest["packages"]
+              ]
+              signature = (toolchain, json.dumps(dependencies, sort_keys=True))
+              # Relative path dependencies must keep the importing package's context.
+              if any(dep["type"] != "git" for dep in dependencies):
+                  signature += (str(project),)
+              weight = sum(f.stat().st_size for f in project.rglob("*.lean"))
+              by_pins[signature].append((weight, str(project)))
+
+          matrix = []
+          for projects in by_pins.values():
+              groups = [[] for _ in range(min(5, len(projects)))]
+              weights = [0] * len(groups)
+              for weight, project in sorted(projects, reverse=True):
+                  index = min(range(len(groups)), key=weights.__getitem__)
+                  groups[index].append(project)
+                  weights[index] += weight
+              for group in groups:
+                  matrix.append({"group": len(matrix) + 1, "projects": group})
+
+          if not matrix:
+              raise ValueError("No Lean projects found")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("matrix=" + json.dumps({"include": matrix}, separators=(",", ":")), file=output)
+
+  build:
+    name: Build proof projects (group ${{ matrix.group }})
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Reserve disk for the toolchain and Mathlib
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          lake-package-directory: ${{ matrix.projects[0] }}
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Build each project from its own sources and configuration
+        shell: python
+        env:
+          PROJECTS: ${{ toJSON(matrix.projects) }}
+        run: |
+          from pathlib import Path
+          import json
+          import os
+          import subprocess
+
+          projects = [Path(name).resolve() for name in json.loads(os.environ["PROJECTS"])]
+          first = projects[0]
+          manifest = json.loads((first / "lake-manifest.json").read_text())
+          packages = first / manifest["packagesDir"]
+
+          def lake(project, *args):
+              subprocess.run(["lake", *args], cwd=project, check=True)
+
+          if any(dep["name"] == "mathlib" for dep in manifest["packages"]):
+              lake(first, "exe", "cache", "get")
+              lake(first, "exe", "cache", "clean!")
+
+          for project in projects:
+              print(f"::group::{project.parent.name}", flush=True)
+              if project != first:
+                  lock = json.loads((project / "lake-manifest.json").read_text())
+                  local_packages = project / lock["packagesDir"]
+                  local_packages.parent.mkdir(parents=True, exist_ok=True)
+                  local_packages.symlink_to(packages, target_is_directory=True)
+              lake(project, "build")
+              print("::endgroup::", flush=True)

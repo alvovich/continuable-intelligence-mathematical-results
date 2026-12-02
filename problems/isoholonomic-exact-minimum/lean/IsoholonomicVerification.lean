@@ -1,0 +1,42 @@
+import Mathlib.Util.AssertNoSorry
+import Isoholonomic.Frames.ExactMinimum.ExactLengthLower
+import Isoholonomic.Frames.C1FrameEnergy
+import ActualWitness
+import RankReduction
+import AlignedNorms
+
+/-! # Isoholonomic minimum and finite Fourier identities -/
+
+open Isoholonomic.Frames
+open IsoholonomicVerification.FourMode
+
+#print axioms Isoholonomic.ExactLength.exactMinimumStatement
+#print axioms IsoholonomicSourceForm.isoholonomic_gap_source_form
+#print axioms IsoholonomicSourceClass.bound_attained_iff_any_interval
+#print axioms C1FrameEnergy.matrix_energy_and_minimum_dimension
+#print axioms CircleCorrelation.hasSum_connection_shifted
+#print axioms conditions_of_frame
+#print axioms frame_energy_of_window
+#print axioms cross_identities
+#print axioms FourierRigidity.endpoint_ranks_of_conditions
+#print axioms aligned_endpoint_weights
+#print axioms aligned_excess
+#print axioms witness_conditions
+#print axioms witness_excess
+
+#print axioms exists_four_mode_frame
+
+assert_no_sorry Isoholonomic.ExactLength.exactMinimumStatement
+assert_no_sorry IsoholonomicSourceForm.isoholonomic_gap_source_form
+assert_no_sorry IsoholonomicSourceClass.bound_attained_iff_any_interval
+assert_no_sorry C1FrameEnergy.matrix_energy_and_minimum_dimension
+assert_no_sorry CircleCorrelation.hasSum_connection_shifted
+assert_no_sorry conditions_of_frame
+assert_no_sorry frame_energy_of_window
+assert_no_sorry cross_identities
+assert_no_sorry FourierRigidity.endpoint_ranks_of_conditions
+assert_no_sorry aligned_endpoint_weights
+assert_no_sorry aligned_excess
+assert_no_sorry witness_conditions
+assert_no_sorry witness_excess
+assert_no_sorry exists_four_mode_frame
