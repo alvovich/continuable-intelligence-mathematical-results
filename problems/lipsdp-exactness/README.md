@@ -4,10 +4,10 @@ We prove a precise form, stated by us, of the question for which weights the sem
 
 ## Result
 
-Let $`W^k\in\mathbb R^{n_{k+1}\times n_k}`$ and $`b^k\in\mathbb R^{n_{k+1}}`$, $`0\le k\le\ell`$, and $`x^0=x`$, $`x^{k+1}=\mathrm{relu}(W^kx^k+b^k)`$ for $`k<\ell`$, $`f(x)=W^\ell x^\ell+b^\ell`$. With the block matrices $`A`$ (the $`W^0,\dots,W^{\ell-1}`$) and $`B`$ (the identities on the hidden layers) of the source, and $`T=\mathrm{diag}(t^1,\dots,t^\ell)`$, $`t^k\ge0`$,
+Let $`W^k\in\mathbb R^{n_{k+1}\times n_k}`$ and $`b^k\in\mathbb R^{n_{k+1}}`$, $`0\le k\le\ell`$, and $`x^0=x`$, $`x^{k+1}=\mathrm{relu}(W^kx^k+b^k)`$ for $`k<\ell`$, $`f(x)=W^\ell x^\ell+b^\ell`$. With the block matrices $`A`$ (the $`W^0,\dots,W^{\ell-1}`$) and $`B`$ (the identities on the hidden layers) of the source, and $`T=\mathop{\mathrm{diag}}\nolimits (t^1,\dots,t^\ell)`$, $`t^k\ge0`$,
 
 ```math
-M(\rho,T)=\begin{bmatrix}A\\B\end{bmatrix}^{\mathsf T}\begin{bmatrix}0&T\\T&-2T\end{bmatrix}\begin{bmatrix}A\\B\end{bmatrix}+\mathrm{blkdiag}\bigl(-\rho I_{n_0},0,\dots,0,(W^\ell)^{\mathsf T}W^\ell\bigr).
+M(\rho,T)=\begin{bmatrix}A\\B\end{bmatrix}^{\mathsf T}\begin{bmatrix}0&T\\T&-2T\end{bmatrix}\begin{bmatrix}A\\B\end{bmatrix}+\mathop{\mathrm{blkdiag}}\nolimits \bigl(-\rho I_{n_0},0,\dots,0,(W^\ell)^{\mathsf T}W^\ell\bigr).
 ```
 
 A pair $`(\rho,T)`$ is feasible if $`\rho\ge0`$ and $`M(\rho,T)\preceq0`$; the certified bounds are the numbers $`\sqrt\rho`$, and the optimal value is their infimum. The weights are balanced if there are diagonal sign matrices $`S^0,\dots,S^{\ell+1}`$ with $`S^{k+1}W^kS^k\ge0`$ entrywise for all $`k`$.

@@ -6,9 +6,9 @@ We settle the case of Problem 4 of Harrington, Klein, Lowrance and Trifonov that
 
 Let $`M`$ be a finite set of integers $`m\ge2`$, let $`S_k(M)`$ be the sum of $`1/(m_1\cdots m_k)`$ over the sets of $`k`$ pairwise coprime elements of $`M`$, and $`B(M)=S_1(M)-S_2(M)+S_3(M)`$. For a residue class modulo each $`m\in M`$, let $`\delta`$ be the density of the integers in at least one of the classes.
 
-**Theorem 1.** If $`\mathrm{lcm}(M)`$ has at most seven prime factors, then $`\delta\le B(M)`$ for every choice of the classes.
+**Theorem 1.** If $`\mathop{\mathrm{lcm}}\nolimits (M)`$ has at most seven prime factors, then $`\delta\le B(M)`$ for every choice of the classes.
 
-**Theorem 2.** There are a set $`M`$ such that the prime factors of $`\mathrm{lcm}(M)`$ are $`2,3,5,7,11,13,17,19`$, and classes with $`\delta>B(M)`$.
+**Theorem 2.** There are a set $`M`$ such that the prime factors of $`\mathop{\mathrm{lcm}}\nolimits (M)`$ are $`2,3,5,7,11,13,17,19`$, and classes with $`\delta>B(M)`$.
 
 **Theorem 3.** For every $`c`$ there are a set $`M`$ with $`B(M)<c`$ and classes that cover all integers.
 
@@ -24,7 +24,7 @@ Theorems 1 and 2 show that in a condition on the number of primes, seven is the 
 
 ## Formal verification
 
-Lean proves the three theorems with the density computed over one period $`\mathrm{lcm}(M)`$ and all sums as exact rationals, together with the recurrences, Shearer's lemma, the region lemmas, the weight bounds, the five-prime estimate and the case analysis. The quotations of Harrington, Klein, Lowrance and Trifonov, Schroeder's Proposition 3.7 and Theorem 3.2 are cited, and Shearer's lemma in the form of Scott and Sokal is cited, not read (read as Theorem 3.2 of Schroeder); all lie outside Lean; the Lean proof of Shearer's lemma for this setting is its own.
+Lean proves the three theorems with the density computed over one period $`\mathop{\mathrm{lcm}}\nolimits (M)`$ and all sums as exact rationals, together with the recurrences, Shearer's lemma, the region lemmas, the weight bounds, the five-prime estimate and the case analysis. The quotations of Harrington, Klein, Lowrance and Trifonov, Schroeder's Proposition 3.7 and Theorem 3.2 are cited, and Shearer's lemma in the form of Scott and Sokal is cited, not read (read as Theorem 3.2 of Schroeder); all lie outside Lean; the Lean proof of Shearer's lemma for this setting is its own.
 
 [The bound for at most seven primes](lean/CoprimeDensity/Seven.lean#L351 "CoprimeDensity.main_seven") · [A counterexample with eight primes](lean/CoprimeDensity/Eight.lean#L473 "CoprimeDensity.main_eight") · [Coverings with arbitrarily small bound](lean/CoprimeDensity/Covering.lean#L129 "CoprimeDensity.main_covering") · [Shearer's inequality](lean/CoprimeDensity/Shearer.lean#L78 "CoprimeDensity.shearer")
 

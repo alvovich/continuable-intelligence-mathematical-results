@@ -4,7 +4,7 @@ The commuting triple $`(E_{12},2E_{13},0)`$ of $`3\times3`$ matrices has the clo
 
 ## Result
 
-With $`\pi(M)=(m_{21},\mathrm{tr}M,\det M)`$ and the operator norm on $`M_2(\mathbb C)`$, the pentablock of Agler, Lykova and Young is $`\mathbb P=\{\pi(M):\|M\|\lt1\}\subset\mathbb C^3`$, and $`\overline{\mathbb P}=\{\pi(M):\|M\|\le1\}`$. Its distinguished boundary is
+With $`\pi(M)=(m_{21},\mathop{\mathrm{tr}}\nolimits M,\det M)`$ and the operator norm on $`M_2(\mathbb C)`$, the pentablock of Agler, Lykova and Young is $`\mathbb P=\{\pi(M):\|M\|\lt1\}\subset\mathbb C^3`$, and $`\overline{\mathbb P}=\{\pi(M):\|M\|\le1\}`$. Its distinguished boundary is
 
 ```math
 b\mathbb P=\bigl\{(a,s,p):\ |a|^2+\tfrac14|s|^2=1,\ |p|=1,\ s=\bar s\,p\bigr\}.
