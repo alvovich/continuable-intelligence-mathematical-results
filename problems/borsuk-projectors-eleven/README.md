@@ -4,9 +4,9 @@ We settle the case of the upper bound, for one set, of the question that OpenAI 
 
 ## Result
 
-For a unit vector $`u\in\mathbb R^4`$ write $`P_u=uu^{\mathsf T}`$, and let $`X=\{P_u:\|u\|=1\}`$ with the distance $`\|A-B\|_F`$, $`\|A\|_F^2=\sum_{i,j}a_{ij}^2`$. For a bounded set $`Y`$ of positive diameter, $`b(Y)`$ is the least number of subsets of $`Y`$, each of diameter strictly smaller than $`\operatorname{diam}Y`$, that cover $`Y`$.
+For a unit vector $`u\in\mathbb R^4`$ write $`P_u=uu^{\mathsf T}`$, and let $`X=\{P_u:\|u\|=1\}`$ with the distance $`\|A-B\|_F`$, $`\|A\|_F^2=\sum_{i,j}a_{ij}^2`$. For a bounded set $`Y`$ of positive diameter, $`b(Y)`$ is the least number of subsets of $`Y`$, each of diameter strictly smaller than $`\mathrm{diam}Y`$, that cover $`Y`$.
 
-**Theorem 1.** $`\operatorname{diam}X=\sqrt2`$, and $`X`$ is covered by eleven of its subsets, each of diameter strictly smaller than $`\sqrt2`$.
+**Theorem 1.** $`\mathrm{diam}X=\sqrt2`$, and $`X`$ is covered by eleven of its subsets, each of diameter strictly smaller than $`\sqrt2`$.
 
 The eleven sets are the images under $`u\mapsto P_u`$ of explicit compact cells of unit vectors $`u=(t,x_1,x_2,x_3)`$, chosen by the largest of the three forms
 
@@ -18,8 +18,8 @@ one polar cell ($`t\ge0`$, $`|x_i|\le\frac9{16}t`$), six side cells $`E_{i,\pm}`
 
 ## How the proof works
 
-- **Distances.** For unit vectors $`\|P_u-P_v\|_F^2=2-2\langle u,v\rangle^2`$ (Lemma 2.1 of the source). So $`\operatorname{diam}X=\sqrt2`$, attained exactly at orthogonal lines.
-- **Compact cells of acute pairs.** If a compact set $`S`$ of unit vectors has $`\langle u,v\rangle\gt0`$ for all $`u,v\in S`$, the minimum $`c\gt0`$ of the inner product gives $`\operatorname{diam}\{P_u:u\in S\}\le\sqrt{2-2c^2}\lt\sqrt2`$.
+- **Distances.** For unit vectors $`\|P_u-P_v\|_F^2=2-2\langle u,v\rangle^2`$ (Lemma 2.1 of the source). So $`\mathrm{diam}X=\sqrt2`$, attained exactly at orthogonal lines.
+- **Compact cells of acute pairs.** If a compact set $`S`$ of unit vectors has $`\langle u,v\rangle\gt0`$ for all $`u,v\in S`$, the minimum $`c\gt0`$ of the inner product gives $`\mathrm{diam}\{P_u:u\in S\}\le\sqrt{2-2c^2}\lt\sqrt2`$.
 - **Covering.** Since $`P_{-u}=P_u`$, it suffices that one of $`u,-u`$ lies in a cell: if $`F_2`$ is not the largest form, flip to $`t\ge0`$ and land in the polar cell or a side cell; otherwise flip to $`x_1\ge0`$ and land in a corner cell.
 - **No two orthogonal vectors in one cell.** Three inequalities do this. In the polar cell $`tt'+\sum x_ix_i'\ge(1-3\cdot\frac{81}{256})tt'\gt0`$. In a side cell, an algebraic identity writes the needed surplus as a sum of nonnegative terms plus $`\frac4{25}pq`$. In a corner cell, with $`M=x+y+z`$, multiplying each of the three defining inequalities by its counterpart for the second vector, adding, and using $`M\ge\frac{15}7|t|`$ (the sum of the three) gives $`\frac{64}{25}(\langle x,x'\rangle-|t||t'|)\ge\frac15MM'+\frac{11}{25}|t||t'|\gt0`$.
 
