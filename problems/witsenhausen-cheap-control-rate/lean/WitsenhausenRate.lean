@@ -1,0 +1,12 @@
+import WitsenhausenRate.Statement
+import WitsenhausenRate.Tails
+import WitsenhausenRate.Pointwise
+import WitsenhausenRate.Bounds
+import WitsenhausenRate.Three
+import WitsenhausenRate.Asymptotic
+import WitsenhausenRate.Thresholds
+import WitsenhausenRate.Main
+import WitsenhausenRate.Sanity
+import WitsenhausenRate.LeCam
+import WitsenhausenRate.MinForm
+import WitsenhausenRate.Exponent

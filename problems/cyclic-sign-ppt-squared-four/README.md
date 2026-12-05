@@ -1,0 +1,39 @@
+# PPT squared for cyclic sign covariant maps of the 4 x 4 matrices
+
+We settle the case of dimension four of the PPT squared conjecture for maps with cyclic sign covariance: the composition of two linear maps of the complex $`4\times4`$ matrices that are covariant under the cyclic sign group, completely positive and completely copositive is entanglement breaking. The problem comes from a list of open problems drawn from the research literature; Gulati, Nechita and Singh name it in their paper as a problem to resolve, "new techniques to resolve the PPT2 conjecture for channels with cyclic sign covariance" [Source paper, Section VII](https://arxiv.org/abs/2501.04786v2). The cyclic sign maps form a subclass of the diagonal orthogonal covariant maps, for which Singh and Nechita conjecture that the composition of two PPT maps is entanglement breaking [Related conjecture, Conjecture 5.1](https://arxiv.org/abs/2011.03809v2); the theorem here concerns the cyclic sign subclass in dimension four only. For all maps the PPT squared conjecture is known in dimensions $`d\le3`$ (Christandl, Müller-Hermes and Wolf; Chen, Yang and Tang), and Márquez González writes that in the diagonal orthogonal covariant class "the first unresolved deterministic dimension is four" [Related setting](https://arxiv.org/abs/2609.32979v1).
+
+## Result
+
+Let $`M_4`$ be the complex $`4\times4`$ matrices with indices in $`\mathbb Z/4`$. For a sign vector $`\varepsilon\in\{1,-1\}^{\mathbb Z/4}`$ and $`k\in\mathbb Z/4`$ let $`U_{k,\varepsilon}`$ be the matrix with entries $`(U_{k,\varepsilon})_{ij}=\varepsilon_i`$ if $`i=j+k`$ and $`0`$ otherwise; these matrices form the cyclic sign group (Definition IV.1 of Gulati, Nechita and Singh). A linear map $`\Phi\colon M_4\to M_4`$ is cyclic sign covariant if $`\Phi(UXU^{T})=U\Phi(X)U^{T}`$ for all these $`U`$ and all $`X`$. Its Choi matrix is $`C_\Phi=(\Phi(E_{ij})_{kl})_{(i,k),(j,l)}`$. The map is PPT if $`C_\Phi`$ and its partial transpose are positive semidefinite, and entanglement breaking if $`C_\Phi`$ is a finite sum of matrices $`vv^*\otimes ww^*`$.
+
+**Theorem.** If $`\Phi`$ and $`\Psi`$ are cyclic sign covariant and PPT, then $`\Phi\circ\Psi`$ is entanglement breaking.
+
+Trace preservation is not assumed, so the theorem holds for linear maps and contains the channels. It is about compositions: the map with $`\Phi(X)_{kl}=X_{kl}`$ for $`k\ne l`$ and $`\Phi(X)_{kk}=\sum_ia_{k-i}X_{ii}`$, $`a=(1,\tfrac14,1,4)`$, is cyclic sign covariant and PPT, and it is not entanglement breaking.
+
+## How the proof works
+
+- **Three vectors.** A cyclic sign covariant map is given by three vectors $`a,b,c\in\mathbb C^{\mathbb Z/4}`$ with $`a_0=b_0=c_0`$: $`\Phi(X)_{ii}=\sum_ja_{i-j}X_{jj}`$ and $`\Phi(X)_{ij}=b_{i-j}X_{ij}+c_{i-j}X_{ji}`$ for $`i\ne j`$. Composition acts by $`a''=a*a'`$ (cyclic convolution) and, for $`k\ne0`$, $`b''_k=b_kb'_k+c_k\overline{c'_k}`$, $`c''_k=b_kc'_k+c_k\overline{b'_k}`$.
+- **The PPT conditions.** If $`\Phi`$ is PPT, then $`a\ge0`$, the circulant matrices of $`b`$ and of $`c`$ are positive semidefinite, and principal minors of the Choi matrix and its partial transpose give $`a_1a_3\ge\alpha_1^2`$ and $`a_2\ge\alpha_2`$, where $`\alpha_k=\max\{|b_k|,|c_k|\}`$. After scaling to $`a_0=1`$ this gives $`0\le\alpha_2\le1`$ and $`2\alpha_1^2\le1+\alpha_2^2`$.
+- **Bounds for the composition.** With $`\beta_k`$ the same maxima for $`\Psi`$, put $`\rho=2\alpha_1\beta_1`$, $`\epsilon=\alpha_2\beta_2`$, $`S=\alpha_1+\beta_1`$, $`U=\alpha_2\beta_1+\alpha_1\beta_2`$ and $`E=\rho+\epsilon-1`$. The note bounds the entries of $`a''`$ from below and the entries of $`b'',c''`$ from above in these numbers, and proves $`U^2\ge E`$.
+- **Separable pieces.** Averaging $`vv^*\otimes ww^*`$ over the conjugations by $`U\otimes U`$ gives a separable triple. Four families of separable triples follow: diagonal triples with $`b_k=c_k=0`$ for $`k\ne0`$; triples on two neighbouring indices; triples on two indices at distance two; and a family with $`a=(2h,2h\tau,2h,2h\tau)`$ and second components $`2r,2r'`$ built from vectors of constant or alternating modulus with phases.
+- **Two cases.** If $`E\le0`$, the composition is a sum of triples of the first three families. If $`E>0`$, a triple of the fourth family with $`(h,\tau)`$ equal to $`(\tfrac12,1)`$, $`(U,1)`$, $`(\epsilon,1)`$ or $`(\epsilon,\tfrac12S)`$, according to the values of $`\epsilon`$, $`U`$ and $`S`$, is subtracted, and five explicit inequalities on the rest show that it is covered by the first two families.
+
+**The witness and its square.** For the map of $`a=(1,\tfrac14,1,4)`$ the vectors are $`b=(1,1,1,1)`$ and $`c=(1,0,0,0)`$. If its Choi matrix were $`\sum_r(v_r\otimes w_r)(v_r\otimes w_r)^*`$, the numbers $`x_r(i)=v_r(i)w_r(i)`$ would not depend on $`i`$, with $`\sum_r|x_r(0)|^2=1`$; the four numbers $`|v_r(i)w_r(i+1)|^2`$ have product $`|x_r(0)|^8`$, so their sum is at least $`4|x_r(0)|^2`$, while $`\sum_r|v_r(i)w_r(i+1)|^2=a_1=\tfrac14`$ for each $`i`$, and $`4\cdot\tfrac14<4`$. Substituting this map for both $`\Phi`$ and $`\Psi`$ into the composition formula gives $`a''=(4,\tfrac{17}2,\tfrac{289}{16},\tfrac{17}2)`$, $`b''=(4,1,1,1)`$ and $`c''=(4,0,0,0)`$. Here $`\alpha_k=\beta_k=1`$, so $`\rho=2`$, $`\epsilon=1`$, $`S=2`$ and $`E=2>0`$, and the third choice $`(h,\tau)=(1,1)`$ applies: the triple of the fourth family with $`a=(2,2,2,2)`$, $`b=(2,1,1,1)`$, $`c=(2,0,0,0)`$ takes all entries $`b''_k`$, $`c''_k`$ with $`k\ne0`$, and the rest, $`a=(2,\tfrac{13}2,\tfrac{257}{16},\tfrac{13}2)`$ with $`b_k=c_k=0`$ for $`k\ne0`$, is a diagonal triple (a substitution into the formulas of the note). So the square of a map that is not entanglement breaking is entanglement breaking.
+
+## Formal verification
+
+Lean proves the theorem for all linear maps of the complex $`4\times4`$ matrices, the facts of Section 2 of the note on covariant maps, PPT maps and compositions, both lemmas (the bounds and the four separable families), the choice of $`(h,\tau)`$ in the case $`E>0`$, and the witness map that is covariant, PPT and not entanglement breaking. Two lemmas about the fixed group of $`16`$ sign vectors on $`\mathbb Z/4`$ are evaluated by the Lean kernel (`decide +kernel`); no family that grows with a parameter is evaluated. The note's closing remark, that the proof gives a decomposition into products of vectors supported on at most two indices and of vectors of the form $`(1,t,1,t)`$ with phases, is argued in the note and is not part of the Lean project. Cited from the literature, and not formalized: the sentence of Gulati, Nechita and Singh and their Definition IV.1, Conjecture 5.1 of Singh and Nechita and their theorem for diagonal unitary covariant maps, the theorem of Nechita and Park for the composition of a diagonal orthogonal covariant map with a diagonal unitary covariant one, the conjecture for all maps in $`d\le3`$, and the sentence and sufficient condition of Márquez González.
+
+[Composition of two cyclic sign covariant PPT maps is entanglement breaking](lean/CyclicSignPPT/Main.lean#L12 "CyclicSignPPT.main") · [A covariant PPT map that is not entanglement breaking](lean/CyclicSignPPT/Witness.lean#L173 "CyclicSignPPT.witness_not_breaking") · [The choice of the subtracted triple when E > 0](lean/CyclicSignPPT/Choice.lean#L10 "CyclicSignPPT.exists_choice") · [The family of constant and alternating modulus](lean/CyclicSignPPT/Phases.lean#L144 "CyclicSignPPT.sepT_phase")
+
+[Guide](GUIDE.pdf) · [Research note](cyclic-sign-ppt-squared-four.pdf) · [Lean project](lean/) · [Formalization notes](lean/README.md)
+
+## Build
+
+The default Lake target is `CyclicSignPPT`. With Git and Elan installed, build it from this problem directory using the pinned Lean 4.33.1 toolchain and dependency manifest.
+
+```sh
+cd lean
+lake exe cache get
+lake build
+```

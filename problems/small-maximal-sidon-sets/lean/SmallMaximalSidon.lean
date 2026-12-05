@@ -1,0 +1,12 @@
+import SmallMaximalSidon.Statement
+import SmallMaximalSidon.General
+import SmallMaximalSidon.Field
+import SmallMaximalSidon.Curves
+import SmallMaximalSidon.Cover
+import SmallMaximalSidon.Code
+import SmallMaximalSidon.Weight
+import SmallMaximalSidon.Golay
+import SmallMaximalSidon.Main
+import SmallMaximalSidon.Families
+import SmallMaximalSidon.Sanity
+import SmallMaximalSidon.Extras
